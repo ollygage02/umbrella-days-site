@@ -129,7 +129,7 @@ h2 { font-family: "Gochi Hand", "Bradley Hand", cursive; font-weight: 400; text-
 .guide h2::before { font-family: "Shrikhand", Georgia, serif; font-style: normal; font-weight: 400; font-variation-settings: normal; }
 footer { border-top: 2px solid var(--ink); background: var(--cream); font-size: .85rem; }
 .ticker { overflow: hidden; background: var(--yellow); color: var(--ink); font-size: .85rem; white-space: nowrap; border-block: 2px solid var(--ink); }
-.ticker-track { display: inline-flex; animation: ticker 38s linear infinite; }
+.ticker-track { display: inline-flex; animation: ticker 110s linear infinite; }
 .ticker span { padding: .55em 1.6em; }
 .ticker span::after { content: "\2602"; margin-left: 3.2em; }
 @keyframes ticker { to { transform: translateX(-50%); } }
