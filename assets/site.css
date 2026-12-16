@@ -146,4 +146,4 @@ footer { border-top: 2px solid var(--ink); background: var(--cream); font-size: 
 /* Retro pixel hand cursors */
 :root { --hand: url("/assets/cursor-hand.png") 13 1, pointer; --open: url("/assets/cursor-open.png") 17 14, grab; --fist: url("/assets/cursor-grab.png") 17 12, grabbing; }
 html, body { cursor: url("/assets/cursor-umbrella.png") 14 0, auto; }
-a, button, label, select, summary, [role=button], input[type=radio], input[type=checkbox], input[type=file], .sw, .chip, .door, .covers button { cursor: var(--hand); }
+a, button, label, select, summary, [role=button], input[type=radio], input[type=checkbox], input[type=file], .sw, .chip, .door, .covers button, .btn { cursor: var(--hand) !important; }
