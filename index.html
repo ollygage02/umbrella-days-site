@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 16a13 13 0 0 1 26 0z' fill='%23F2C230'/%3E%3Cpath d='M16 16v9a3 3 0 0 1-6 0' fill='none' stroke='%231F2A36' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Gochi+Hand&family=IBM+Plex+Mono:wght@400;500;600&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Cosy retro palette: aged paper, warm brown-black ink, mustard, deep teal, brick */
@@ -249,72 +249,127 @@
     .door, .btn, .chip span, summary::after { transition: none; }
   }
 
-  /* ---------- Cosy retro theme ---------- */
-  /* Paper grain over everything */
-  body::after {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .18 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    opacity: .2; mix-blend-mode: multiply;
+  /* ---------- Rainy-day shopfront theme ---------- */
+  :root {
+    --rain: #F6EEDC; --rain-deep: #E3D5B8; --paper: #F6EEDC; --cream: #FBF6EA;
+    --ink: #26211E; --ink-soft: #5B524B; --night: #26211E;
+    --yellow: #F3B82F; --yellow-deep: #C98F12; --brick: #D9452B; --blue: #3F6FA8;
+    --sky: #34465C; --sky-2: #4A6380;
   }
-  /* Soft serif with 70s curves for headings */
-  h1, h2, h3, .brand, .why dt, summary, .steps li::before, .waitlist .intro .offer, .success h3, .sticker {
-    font-family: "Fraunces", Georgia, serif;
-    font-variation-settings: "SOFT" 100, "WONK" 1;
+  body { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: .97rem; line-height: 1.65; background: var(--paper); }
+  h1 { font-family: "Shrikhand", Georgia, serif; font-weight: 400; letter-spacing: 0; line-height: 1.04; font-size: clamp(2.5rem, 5.2vw, 4.2rem); max-width: 12ch; }
+  h2 { font-family: "Gochi Hand", "Bradley Hand", cursive; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; line-height: 1; font-size: clamp(2.1rem, 4.2vw, 3.1rem); }
+  h3, .why dt, summary, legend, label.field-label, .picker-label, .site-nav .text-link, .btn, .chip span, .install-note {
+    font-family: "Archivo Narrow", "Arial Narrow", sans-serif;
   }
-  h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-  h2 { font-weight: 700; letter-spacing: -0.015em; }
-  h3, .why dt, summary { font-weight: 650; letter-spacing: 0; }
-  .brand { font-style: italic; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; }
-  .steps li::before { font-weight: 700; font-style: italic; color: var(--brick); }
+  h3, .why dt, summary { text-transform: uppercase; letter-spacing: .07em; font-weight: 700; font-size: 1.1rem; }
+  legend, label.field-label, .picker-label { text-transform: uppercase; letter-spacing: .07em; font-weight: 700; font-size: .92rem; }
+  .picker-label output { text-transform: none; letter-spacing: 0; font-family: "IBM Plex Mono", monospace; font-size: .88rem; }
+  .lede { font-size: clamp(1rem, 1.4vw, 1.12rem); }
+  .hero-note, .consent, footer { font-size: .85rem; }
 
-  /* Warm lamp glow behind the hero */
-  .hero { background: radial-gradient(ellipse 55% 75% at 82% 35%, rgba(228,167,42,.24), transparent 70%); }
-
-  /* Chunky record-shop buttons */
+  /* Square, shopfront buttons */
   .btn {
-    border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+    border: 0; border-radius: 0; box-shadow: none;
+    background: var(--yellow); color: var(--ink);
+    text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: 1rem;
+    padding: .95em 1.5em; transition: background-color .15s, color .15s;
   }
-  .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn:hover { transform: none; box-shadow: none; background: var(--ink); color: var(--yellow); }
+  .btn:active { transform: translateY(1px); box-shadow: none; }
+  .btn-small { padding: .7em 1.1em; font-size: .9rem; }
+  .site-nav .text-link { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; font-size: .95rem; }
+  .brand { font-family: "Shrikhand", Georgia, serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .01em; }
 
-  /* Sale sticker slapped on the shelf */
+  /* Scrolling ticker bars */
+  .ticker { overflow: hidden; background: var(--yellow); color: var(--ink); font-size: .85rem; white-space: nowrap; border-block: 2px solid var(--ink); }
+  .ticker-track { display: inline-flex; animation: ticker 38s linear infinite; }
+  .ticker span { padding: .55em 1.6em; }
+  .ticker span::after { content: "☂"; margin-left: 3.2em; }
+  .ticker.red { background: var(--brick); color: var(--cream); }
+  .ticker.red .ticker-track { animation-duration: 46s; animation-direction: reverse; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
+  /* Rainy sky with a big umbrella keeping the page dry */
+  .sky { position: relative; background: linear-gradient(var(--sky), var(--sky-2)); color: var(--cream); isolation: isolate; }
+  .sky .rain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .sky header.site { position: relative; z-index: 3; }
+  .sky .brand { color: var(--yellow); }
+  .sky .site-nav .text-link { color: var(--cream); }
+  .sky-line { position: relative; z-index: 3; margin: 0; padding: clamp(28px, 6vw, 64px) var(--gutter) clamp(10px, 2vw, 18px); text-align: center;
+    font-family: "Gochi Hand", cursive; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.1; color: var(--cream); }
+  .canopy { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1000 / 200; margin-top: -1px; }
+
+  .hero { position: relative; background: none; padding-top: clamp(36px, 5vw, 64px); }
+  .handle { position: absolute; left: 50%; top: -2px; width: 64px; height: 190px; transform: translateX(-50%); pointer-events: none; }
+  @media (min-width: 1000px) {
+    .hero .wrap { grid-template-columns: 1fr 1fr; column-gap: 112px; }
+  }
+  @media (max-width: 999px) {
+    .hero { padding-top: 120px; }
+    .handle { height: 104px; }
+  }
+
+  /* Sale sticker */
   .hero-visual { position: relative; }
   .sticker {
-    position: absolute; top: -34px; right: -18px; z-index: 3;
-    width: 106px; height: 106px; border-radius: 50%;
+    position: absolute; top: -30px; right: -14px; z-index: 3;
+    width: 104px; height: 104px; border-radius: 50%;
     display: grid; place-items: center; text-align: center;
-    background: var(--brick); color: #FBF3E4;
-    font-weight: 800; font-size: 2rem; line-height: .9;
+    background: var(--brick); color: var(--cream);
+    font-family: "Shrikhand", Georgia, serif; font-size: 1.9rem; line-height: .9;
     transform: rotate(12deg);
-    box-shadow: 0 8px 16px -8px rgba(46,36,32,.55);
   }
-  .sticker::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1.5px dashed rgba(251,243,228,.65); }
-  .sticker small { display: block; margin-top: 5px; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: .64rem; font-weight: 700; letter-spacing: .01em; line-height: 1.1; }
-  @media (max-width: 860px) { .sticker { top: -30px; right: -4px; width: 88px; height: 88px; font-size: 1.65rem; } }
+  .sticker::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1.5px dashed rgba(251,246,234,.7); }
+  .sticker small { display: block; margin-top: 6px; font-family: "Archivo Narrow", sans-serif; font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; line-height: 1.15; }
+  @media (max-width: 860px) { .sticker { top: -26px; right: -4px; width: 86px; height: 86px; font-size: 1.55rem; } }
+  .kallax { box-shadow: 0 0 0 2px var(--ink), 8px 8px 0 var(--ink); }
 
   /* Sections */
-  .steps { background: var(--cream); border-block: 2px solid var(--rain-deep); }
-  .waitlist {
-    background: radial-gradient(ellipse 50% 60% at 12% 18%, rgba(228,167,42,.2), transparent 70%), var(--night);
-    color: var(--cream);
+  .steps { background: var(--cream); border: 0; }
+  .steps li { border-top: 2px solid var(--ink); }
+  .steps li::before { font-family: "Shrikhand", Georgia, serif; font-weight: 400; color: var(--brick); }
+  .install-note { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  .install-note a { color: var(--brick); }
+  .why dd { font-size: .92rem; }
+
+  .checker { height: 36px; background: conic-gradient(var(--blue) 25%, var(--paper) 0 50%, var(--blue) 0 75%, var(--paper) 0) 0 0 / 36px 36px; }
+  .waitlist { background: var(--blue); color: var(--cream); }
+  .waitlist h2 { color: var(--cream); }
+  .waitlist .intro p, .success p { color: #E6EDF6; }
+  .waitlist .intro .offer { font-family: "Shrikhand", Georgia, serif; font-weight: 400; background: var(--yellow); color: var(--ink); border-radius: 0; }
+  .optional, .consent { color: #C9D7EA; }
+  .consent a, .success a { color: var(--cream); }
+  .chip span { border-radius: 0; border-color: #A9C0DE; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; font-size: .9rem; }
+  .chip input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  input[type=email], select { border-radius: 0; border: 2px solid var(--ink); background-color: var(--cream); font-family: "IBM Plex Mono", monospace; font-size: .95rem; }
+  .waitlist .btn:hover { background: var(--ink); color: var(--yellow); }
+  .success h3 { font-family: "Shrikhand", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--yellow); }
+  .msg.error { color: #FFD9D2; }
+
+  details { border-color: var(--ink); }
+  details:last-of-type { border-color: var(--ink); }
+  footer { border-top: 2px solid var(--ink); background: var(--cream); }
+
+  .sky-line { text-wrap: balance; }
+  @media (max-width: 520px) {
+    .brand { font-size: 1.12rem; gap: 8px; }
+    .brand svg { width: 24px; height: 24px; }
+    .site-nav { gap: 12px; }
+    .site-nav .text-link { font-size: .85rem; letter-spacing: .06em; }
+    .btn-small { padding: .6em .8em; font-size: .8rem; letter-spacing: .06em; }
+    .lede { letter-spacing: -0.01em; }
   }
-  .waitlist h2 { color: #FBF3E4; }
-  .waitlist .intro p, .success p { color: #D8C9AF; }
-  .optional, .consent { color: #B3A288; }
-  .consent a { color: #D8C9AF; }
-  .chip span { border-color: #6B5A4D; }
-  input[type=email], select { background-color: var(--cream); }
-  .waitlist .btn { border-color: var(--ink); box-shadow: 3px 3px 0 var(--yellow-deep); }
-  .waitlist .btn:hover { box-shadow: 4px 4px 0 var(--yellow-deep); }
-  .waitlist .btn:active { box-shadow: 1px 1px 0 var(--yellow-deep); }
-  .waitlist .intro .offer { font-weight: 800; background: var(--brick); color: #FBF3E4; }
-  .kallax { box-shadow: 0 1px 0 var(--frame-edge) inset, 0 30px 50px -28px rgba(46,36,32,.55), 0 0 0 1px var(--frame-edge); }
-  footer { border-top: 2px solid var(--rain-deep); }
+  @media (max-width: 380px) { .site-nav .text-link { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 </style>
 </head>
 <body>
 
-<header class="site">
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span><span>Join the waitlist for 15% off at launch</span><span>Record doors for IKEA Kallax</span><span>Fits every Kallax cube</span><span>Show off a record, protect the rest</span><span>6 Kallax finishes and 4 bold colours</span></div></div>
+<div class="sky">
+  <canvas class="rain" aria-hidden="true"></canvas>
+  <header class="site">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Umbrella Days home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16a13 13 0 0 1 26 0z" fill="#F2C230"/><path d="M16 16v9a3 3 0 0 1-6 0" fill="none" stroke="#1F2A36" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -328,9 +383,25 @@
     </nav>
   </div>
 </header>
+  <p class="sky-line">Rainy day? Stay in and put a record on.</p>
+  <svg class="canopy" viewBox="0 0 1000 200" aria-hidden="true" focusable="false">
+    <defs><clipPath id="canopy-clip"><path d="M -20 190 Q 500 -110 1020 190 A 52 24 0 0 0 916 190 A 52 24 0 0 0 812 190 A 52 24 0 0 0 708 190 A 52 24 0 0 0 604 190 A 52 24 0 0 0 500 190 A 52 24 0 0 0 396 190 A 52 24 0 0 0 292 190 A 52 24 0 0 0 188 190 A 52 24 0 0 0 84 190 A 52 24 0 0 0 -20 190 Z"/></clipPath></defs>
+    <path d="M -20 190 A 52 24 0 0 1 84 190 A 52 24 0 0 1 188 190 A 52 24 0 0 1 292 190 A 52 24 0 0 1 396 190 A 52 24 0 0 1 500 190 A 52 24 0 0 1 604 190 A 52 24 0 0 1 708 190 A 52 24 0 0 1 812 190 A 52 24 0 0 1 916 190 A 52 24 0 0 1 1020 190 L 1020 202 L -20 202 Z" fill="#F6EEDC"/>
+    <g clip-path="url(#canopy-clip)"><path d="M500 40 Q 240 40 -20 190 L -20 215 L 84 215 L 84 190 Q 292 40 500 40 Z" fill="#F3B82F"/><path d="M500 40 Q 292 40 84 190 L 84 215 L 188 215 L 188 190 Q 344 40 500 40 Z" fill="#FBF6EA"/><path d="M500 40 Q 344 40 188 190 L 188 215 L 292 215 L 292 190 Q 396 40 500 40 Z" fill="#F3B82F"/><path d="M500 40 Q 396 40 292 190 L 292 215 L 396 215 L 396 190 Q 448 40 500 40 Z" fill="#FBF6EA"/><path d="M500 40 Q 448 40 396 190 L 396 215 L 500 215 L 500 190 Q 500 40 500 40 Z" fill="#F3B82F"/><path d="M500 40 Q 500 40 500 190 L 500 215 L 604 215 L 604 190 Q 552 40 500 40 Z" fill="#FBF6EA"/><path d="M500 40 Q 552 40 604 190 L 604 215 L 708 215 L 708 190 Q 604 40 500 40 Z" fill="#F3B82F"/><path d="M500 40 Q 604 40 708 190 L 708 215 L 812 215 L 812 190 Q 656 40 500 40 Z" fill="#FBF6EA"/><path d="M500 40 Q 656 40 812 190 L 812 215 L 916 215 L 916 190 Q 708 40 500 40 Z" fill="#F3B82F"/><path d="M500 40 Q 708 40 916 190 L 916 215 L 1020 215 L 1020 190 Q 760 40 500 40 Z" fill="#FBF6EA"/>
+      <g fill="none" stroke="#26211E" stroke-width="2.5" stroke-linecap="round" opacity=".5"><path d="M500 40 Q 292 40 84 190" /><path d="M500 40 Q 344 40 188 190" /><path d="M500 40 Q 396 40 292 190" /><path d="M500 40 Q 448 40 396 190" /><path d="M500 40 Q 500 40 500 190" /><path d="M500 40 Q 552 40 604 190" /><path d="M500 40 Q 604 40 708 190" /><path d="M500 40 Q 656 40 812 190" /><path d="M500 40 Q 708 40 916 190" /></g>
+    </g>
+    <path d="M -20 190 Q 500 -110 1020 190 A 52 24 0 0 0 916 190 A 52 24 0 0 0 812 190 A 52 24 0 0 0 708 190 A 52 24 0 0 0 604 190 A 52 24 0 0 0 500 190 A 52 24 0 0 0 396 190 A 52 24 0 0 0 292 190 A 52 24 0 0 0 188 190 A 52 24 0 0 0 84 190 A 52 24 0 0 0 -20 190 Z" fill="none" stroke="#26211E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M500 40 V12" stroke="#26211E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="500" cy="9" r="5" fill="#26211E"/>
+  </svg>
+</div>
 
 <main id="top">
   <div class="hero">
+    <svg class="handle" viewBox="-24 0 80 190" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+      <path d="M32 0 V128" stroke="#26211E" stroke-width="6" stroke-linecap="round"/>
+      <path d="M32 124 V156 A16 16 0 0 1 0 156 V150" fill="none" stroke="#D9452B" stroke-width="12" stroke-linecap="round"/>
+    </svg>
     <div class="wrap">
       <div>
         <h1>Turn your Kallax into a record wall.</h1>
@@ -429,6 +500,8 @@
     </div>
   </div>
 
+  <div class="ticker red" aria-hidden="true"><div class="ticker-track"><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span><span>Safe from dust, pets and babies</span><span>Two hinges, four screws</span><span>Swap the cover in seconds</span><span>Made for rainy days indoors</span></div></div>
+
   <section class="steps" aria-labelledby="how-title">
     <div class="wrap">
       <h2 id="how-title">Fitting takes minutes</h2>
@@ -453,6 +526,7 @@
     </div>
   </section>
 
+  <div class="checker" aria-hidden="true"></div>
   <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
     <div class="wrap">
       <div class="intro">
@@ -671,6 +745,78 @@
     if (name === "colour")      setKallax(value);
     if (name === "door_colour") setDoor(value);
   });
+
+
+  // Rain: falls in the sky band and stops on the umbrella canopy.
+  (function () {
+    const sky = document.querySelector(".sky");
+    const canvas = sky && sky.querySelector(".rain");
+    const canopy = sky && sky.querySelector(".canopy");
+    if (!canvas || !canopy || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0, cTop = 0, cW = 0, cH = 0, drops = [], splashes = [], running = false, last = 0;
+
+    // Top edge of the canopy (same curve as the SVG: Q 500 -110, from -20,190 to 1020,190)
+    function canopyY(x) {
+      const t = Math.min(1, Math.max(0, ((x / cW) * 1000 + 20) / 1040));
+      const y = 190 * (1 - t) * (1 - t) - 220 * t * (1 - t) + 190 * t * t;
+      return cTop + (y / 200) * cH;
+    }
+    function newDrop(anywhere) {
+      return { x: Math.random() * (W + 80) - 40, y: anywhere ? Math.random() * H : -20 - Math.random() * H * 0.4,
+               v: 520 + Math.random() * 320, len: 10 + Math.random() * 14 };
+    }
+    function size() {
+      const r = sky.getBoundingClientRect(), c = canopy.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cTop = c.top - r.top; cW = c.width; cH = c.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(W / (W < 600 ? 7 : 5.5));
+      drops = Array.from({ length: n }, () => newDrop(true));
+      if (still) draw(0);
+    }
+    function draw(dt) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(214, 228, 242, 0.6)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (const d of drops) {
+        d.y += d.v * dt; d.x += d.v * 0.12 * dt;
+        const floor = canopyY(d.x);
+        if (d.y >= floor) {
+          if (dt) for (let i = 0; i < 2; i++) splashes.push({ x: d.x, y: floor - 1, vx: (Math.random() - 0.5) * 120, vy: -60 - Math.random() * 70, life: 0.35 });
+          Object.assign(d, newDrop(false));
+          continue;
+        }
+        const top = Math.min(d.y, d.y - d.len);
+        if (d.y - d.len < floor) { ctx.moveTo(d.x - d.len * 0.12, top); ctx.lineTo(d.x, Math.min(d.y, floor)); }
+      }
+      ctx.stroke();
+      ctx.fillStyle = "rgba(214, 228, 242, 0.75)";
+      splashes = splashes.filter((p) => (p.life -= dt) > 0);
+      for (const p of splashes) {
+        p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        ctx.fillRect(p.x, p.y, 1.8, 1.8);
+      }
+    }
+    function frame(t) {
+      if (!running) return;
+      const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+      draw(dt);
+      requestAnimationFrame(frame);
+    }
+    function start() { if (still || running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+    function stop() { running = false; }
+    size();
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(sky); else window.addEventListener("resize", size);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(sky);
+    } else start();
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  })();
 
   // Waitlist form
   const form = document.getElementById("waitlist-form");
