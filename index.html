@@ -514,7 +514,7 @@ a, button, label, select, summary, [role=button], input[type=radio], input[type=
       <h2 id="how-title">Fitting takes minutes</h2>
       <ol>
         <li><h3>Fix the hinges</h3><p>Two hinges per door, four screws, fixed inside the cube.</p></li>
-        <li><h3>Slide in a record</h3><p>Any 12-inch sleeve drops into the front frame.</p></li>
+        <li><h3>Slide in a record</h3><p>Any 12-inch sleeve slides into the side of the door.</p></li>
         <li><h3>Swap it any time</h3><p>Change the cover in seconds.</p></li>
       </ol>
       <p class="install-note">You'll need a drill. Fits every Kallax cube, from the 1×4 to the 5×5. <a href="/install/">See the step-by-step fitting guide</a></p>
@@ -762,7 +762,7 @@ a, button, label, select, summary, [role=button], input[type=radio], input[type=
     if (!canvas || !canopy || !canvas.getContext) return;
     const ctx = canvas.getContext("2d");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = 0, H = 0, cTop = 0, cW = 0, cH = 0, drops = [], splashes = [], bolts = [], running = false, last = 0, dry = 0, boltLoop = false;
+    let W = 0, H = 0, cTop = 0, cW = 0, cH = 0, drops = [], splashes = [], bolts = [], running = false, last = 0, boltLoop = false;
 
     // Top edge of the canopy (same curve as the SVG: Q 500 -110, from -20,190 to 1020,190)
     function canopyY(x) {
@@ -772,7 +772,7 @@ a, button, label, select, summary, [role=button], input[type=radio], input[type=
     }
     function newDrop(anywhere) {
       return { x: Math.random() * (W + 80) - 40, y: anywhere ? Math.random() * H : -20 - Math.random() * H * 0.4,
-               v: 520 + Math.random() * 320, len: 10 + Math.random() * 14, k: Math.random(), parked: false };
+               v: 520 + Math.random() * 320, len: 10 + Math.random() * 14 };
     }
     function size() {
       const r = sky.getBoundingClientRect(), c = canopy.getBoundingClientRect();
@@ -851,16 +851,13 @@ a, button, label, select, summary, [role=button], input[type=radio], input[type=
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       for (const d of drops) {
-        if (d.parked) { if (d.k >= dry) { const k = d.k; Object.assign(d, newDrop(false), { k }); } else continue; }
         d.y += d.v * dt; d.x += d.v * 0.12 * dt;
         const floor = canopyY(d.x);
         if (d.y >= floor) {
           if (dt) for (let i = 0; i < 2; i++) splashes.push({ x: d.x, y: floor - 1, vx: (Math.random() - 0.5) * 120, vy: -60 - Math.random() * 70, life: 0.35 });
-          if (d.k < dry) { d.parked = true; continue; }
-          const k = d.k; Object.assign(d, newDrop(false), { k });
+          Object.assign(d, newDrop(false));
           continue;
         }
-        if (still && d.k < dry) continue;
         const top = Math.min(d.y, d.y - d.len);
         if (d.y - d.len < floor) { ctx.moveTo(d.x - d.len * 0.12, top); ctx.lineTo(d.x, Math.min(d.y, floor)); }
       }
@@ -880,24 +877,7 @@ a, button, label, select, summary, [role=button], input[type=radio], input[type=
     }
     function start() { if (still || running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
     function stop() { running = false; }
-    // Scrolling down: the rain eases off and the sky clears
-    const line = sky.querySelector(".sky-line");
-    const lineWet = line ? line.textContent : "", lineDry = "Rain's stopped. Still a good time for a record.";
-    const mix = (a, b, t) => "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("");
-    const SKY = [[52,70,92],[127,169,207]], SKY2 = [[74,99,128],[188,215,232]], TXT = [[251,246,234],[38,33,30]];
-    let scrollQueued = false;
-    function onScroll() {
-      scrollQueued = false;
-      const raw = Math.min(1, Math.max(0, window.scrollY / Math.max(1, H * 0.55)));
-      dry = raw * raw * (3 - 2 * raw);
-      sky.style.setProperty("--sky", mix(SKY[0], SKY[1], dry));
-      sky.style.setProperty("--sky-2", mix(SKY2[0], SKY2[1], dry));
-      if (line) { line.style.color = mix(TXT[0], TXT[1], Math.min(1, dry * 1.4)); const t = dry > 0.85 ? lineDry : lineWet; if (line.textContent !== t) line.textContent = t; }
-      if (still) draw(0);
-    }
-    window.addEventListener("scroll", () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
     size();
-    onScroll();
     if ("ResizeObserver" in window) new ResizeObserver(size).observe(sky); else window.addEventListener("resize", size);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(sky);

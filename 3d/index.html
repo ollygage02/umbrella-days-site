@@ -139,9 +139,9 @@ footer{border-top:2px solid var(--line);padding-block:20px 28px;color:var(--soft
     <div><dt>Fits</dt><dd>Every Kallax cube: <b>330 × 330 mm</b> opening, 390 mm deep</dd></div>
     <div><dt>Door</dt><dd><b>326 × 326 mm</b>, <b>18 mm</b> thick, leaving a 2 mm gap all round</dd></div>
     <div><dt>Window</dt><dd><b>300 × 300 mm</b>, inside a 13 mm front frame</dd></div>
-    <div><dt>Record pocket</dt><dd><b>318 × 318 mm</b>, 6 mm deep, open along the top so the sleeve slides in. Takes a 12-inch sleeve (about 314 mm) or a slim gatefold</dd></div>
+    <div><dt>Record pocket</dt><dd><b>318 × 318 mm</b>, 6 mm deep, open along the edge away from the hinges so the sleeve slides in from the side. Takes a 12-inch sleeve (about 314 mm) or a slim gatefold</dd></div>
     <div><dt>Acrylic pane</dt><dd><b>316 × 316 × 2 mm</b>, UV-filtering, behind the front frame</dd></div>
-    <div><dt>Back panel</dt><dd><b>6 mm</b>, with the hinges fixed to its edge</dd></div>
+    <div><dt>Back frame</dt><dd><b>6 mm</b>, open in the middle with a 13 mm border like the front, and the hinges fixed to its edge</dd></div>
     <div><dt>Hinges</dt><dd>Two per door, <b>60 mm</b> from the top and bottom, two screws each, close to the cube's front edge</dd></div>
     <div><dt>Room behind</dt><dd>About <b>372 mm</b> of depth left for records, which need about 315 mm</dd></div>
   </dl>
@@ -338,9 +338,12 @@ function build(){
     const pane = box(0.5,DW-0.5,0.5,DW-0.5,-0.6,-0.4,glass,acr); pane.castShadow = false;
     const coverMat = new THREE.MeshStandardMaterial({ roughness:0.75 });
     const sleeve = new THREE.Mesh(new THREE.BoxGeometry(31.4,31.4,0.3), [card,card,card,card,coverMat,card]);
-    sleeve.position.set(DW/2, DW/2 + 0.1, -0.9); sleeve.castShadow = true; slv.add(sleeve);
-    box(0,0.4,0,DW,-1.2,-0.4,doorMat,body); box(DW-0.4,DW,0,DW,-1.2,-0.4,doorMat,body); box(0.4,DW-0.4,0,0.4,-1.2,-0.4,doorMat,body);
-    box(0,DW,0,DW,-1.8,-1.2,doorMat,body);
+    sleeve.position.set(DW/2 + 0.1, DW/2, -0.9); sleeve.castShadow = true; slv.add(sleeve);
+    // Pocket walls on the hinge side, top and bottom; the free edge stays open so the sleeve slides in from the side
+    box(0,0.4,0,DW,-1.2,-0.4,doorMat,body); box(0.4,DW,DW-0.4,DW,-1.2,-0.4,doorMat,body); box(0.4,DW,0,0.4,-1.2,-0.4,doorMat,body);
+    // Back frame: open in the middle, like the front
+    box(0,DW,DW-FB,DW,-1.8,-1.2,doorMat,body); box(0,DW,0,FB,-1.8,-1.2,doorMat,body);
+    box(0,FB,FB,DW-FB,-1.8,-1.2,doorMat,body); box(DW-FB,DW,FB,DW-FB,-1.8,-1.2,doorMat,body);
     // Hinges: barrels on the pivot, leaves screwed to the cube wall
     const fixed = new THREE.Group(); scene.add(fixed);
     [6, DW-6].forEach(h => {
@@ -366,8 +369,8 @@ function build(){
   const exOn = () => sel().ex > 0.6;
   tag('Front frame, 4 mm', '', () => worldOf(sel().lip, DW, DW*0.12, -0.2), exOn);
   tag('Acrylic pane, 2 mm, UV-filtering', '', () => worldOf(sel().acr, DW-0.5, DW*0.4, -0.5), exOn);
-  tag('12-inch sleeve, slides in from the top', '', () => worldOf(sel().slv, DW-1, DW+0.5, -0.9), exOn);
-  tag('Body: 6 mm pocket and 6 mm back', '', () => worldOf(sel().door, DW, DW*0.7, -1.5), exOn);
+  tag('12-inch sleeve, slides in from the side', '', () => worldOf(sel().slv, DW+0.2, DW*0.92, -0.9), exOn);
+  tag('Body: 6 mm pocket and 6 mm back frame', '', () => worldOf(sel().door, DW, DW*0.62, -1.5), exOn);
   tag('2 hinges, 2 screws each', 'left', () => worldOf(sel().pivot, 0, 6.2, 0), exOn);
 
   // Measurements on the top-left door
@@ -485,7 +488,7 @@ function build(){
     doors.forEach((d, i) => {
       d.angle += (d.target - d.angle) * k; d.pivot.rotation.y = -d.angle;
       const want = state.explode && i === state.sel ? 1 : 0; d.ex += (want - d.ex) * k;
-      d.lip.position.z = 30 * d.ex; d.acr.position.z = 20 * d.ex; d.slv.position.set(0, 12 * d.ex, 10 * d.ex);
+      d.lip.position.z = 30 * d.ex; d.acr.position.z = 20 * d.ex; d.slv.position.set(16 * d.ex, 0, 10 * d.ex);
     });
     controls.update();
     renderer.render(scene, camera);
